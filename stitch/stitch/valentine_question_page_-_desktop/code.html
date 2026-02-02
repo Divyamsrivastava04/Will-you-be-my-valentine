@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Valentine's Surprise</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#FF6B9D",
+                        teal: "#4ECDC4",
+                        "background-light": "#FFF5F7",
+                        "background-dark": "#1A1A1A",
+                    },
+                    fontFamily: {
+                        display: ["Poppins", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "25px",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .btn-transition {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-background-light to-white dark:from-background-dark dark:to-gray-900 min-h-screen flex flex-col items-center justify-center p-4">
+<div class="max-w-2xl w-full text-center space-y-8">
+<div class="relative w-64 h-64 mx-auto flex items-center justify-center float-animation">
+<img alt="Cute minimalist white bear illustration with rosy cheeks" class="w-full h-full object-contain rounded-full bg-white/30 dark:bg-white/10 p-4 shadow-xl shadow-pink-100 dark:shadow-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpPU3fDpMFl4-r6cPDWAa4fJTfetQPuyqZrfDHwFUP3ws2FJaP_EYSYF2Qoc7cscWy-ykZF3-ilx5KVjlXCSo4lwCnACnB4a-B_5bVm6MxXC9jQM7Jm0Dhp08qZUCnCCmhj0eoN_2fm0_pOwO57jTWBZjIB6AudQNnC4Nn8k-l7u4y1VNh71adBab-3iWX-WkCQQaf7XSD8nHa3ocWNQHFIll7DzB_CEsNwC34QTXdcyoyvbp9pxz2dXKvcIc84TwUQ_If1TQJ1YU"/>
+</div>
+<h1 class="text-3xl md:text-4xl font-bold text-[#2D3436] dark:text-gray-100 px-4">
+            Will you be my Valentine, <span class="text-primary" id="valentineName">Beautiful</span>?
+        </h1>
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6 mt-8">
+<button class="btn-transition bg-primary hover:bg-pink-600 hover:scale-105 active:scale-95 text-white font-semibold py-3 px-12 rounded-full shadow-lg shadow-pink-200 dark:shadow-none w-[160px] h-[55px]" id="noBtn" onmouseover="moveButton(this)">
+                Nah...
+            </button>
+<button class="btn-transition bg-teal hover:bg-teal-600 hover:scale-110 active:scale-95 text-white font-semibold py-3 px-12 rounded-full shadow-lg shadow-teal-100 dark:shadow-none w-[160px] h-[55px]" onclick="celebrate()">
+                Yes!
+            </button>
+</div>
+</div>
+<div class="fixed inset-0 bg-white/90 dark:bg-black/90 z-50 flex-col items-center justify-center hidden opacity-0 transition-opacity duration-500" id="successOverlay">
+<div class="text-center p-8">
+<h2 class="text-5xl font-bold text-primary mb-4">Yay! ❤️</h2>
+<p class="text-xl text-gray-600 dark:text-gray-300">I knew you'd say yes!</p>
+<div class="mt-8 text-6xl">🎉🧸🌹</div>
+<button class="mt-12 text-gray-400 hover:text-primary transition-colors underline decoration-dotted" onclick="location.reload()">Back</button>
+</div>
+</div>
+<button aria-label="Toggle dark mode" class="fixed bottom-6 right-6 p-3 bg-white dark:bg-gray-800 rounded-full shadow-md border border-gray-200 dark:border-gray-700 transition-colors" onclick="toggleDarkMode()">
+<span class="dark:hidden text-gray-600">🌙</span>
+<span class="hidden dark:inline text-yellow-400">☀️</span>
+</button>
+<script>
+        // Simple playful logic for the "No" button
+        function moveButton(btn) {
+            // Optional: Uncomment to make the 'No' button run away}
+        function celebrate() {
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+            setTimeout(() => {
+                overlay.classList.remove('opacity-0');
+                overlay.classList.add('opacity-100');
+            }, 10);
+            // Trigger confetti or some visual feedback
+            console.log("She said yes!");
+        }
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+        // Initialize name from URL if present (e.g. ?name=Sarah)
+        window.onload = () => {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('name');
+            if (name) {
+                document.getElementById('valentineName').textContent = name;
+            }
+        };
+    </script>
+
+</body></html>

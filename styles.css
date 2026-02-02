@@ -1,0 +1,413 @@
+/* ============================================
+   Valentine Site – Design tokens (from Stitch)
+   ============================================ */
+
+:root {
+  /* Question page – colors */
+  --primary: #FF6B9D;
+  --teal: #4ECDC4;
+  --bg-light: #FFF5F7;
+  --bg-dark: #1A1A1A;
+  --text-primary: #2D3436;
+  --text-accent: var(--primary);
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --shadow-soft: 0 8px 20px var(--shadow-color);
+  --border-radius-pill: 25px;
+  --border-radius-circle: 50%;
+  --transition-btn: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Poppins', sans-serif;
+
+  /* Success page */
+  --success-primary: #D63447;
+  --success-bg-start: #FFE5EC;
+  --success-bg-end: #FFC2D1;
+  --success-text: #6D505D;
+  --success-dark-bg: #2D0A14;
+  --success-dark-end: #4A0E1E;
+}
+
+/* Dark mode overrides */
+[data-theme="dark"] {
+  --bg-light: var(--bg-dark);
+  --text-primary: #f0f0f0;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] #success-page {
+  --success-bg-start: var(--success-dark-bg);
+  --success-bg-end: var(--success-dark-end);
+  --success-text: #e8d4d8;
+}
+
+/* ============================================
+   Base & layout
+   ============================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-display);
+  background: linear-gradient(to bottom right, var(--bg-light), #fff);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+[data-theme="dark"] body {
+  background: linear-gradient(to bottom right, var(--bg-dark), #111);
+}
+
+/* ============================================
+   Page sections
+   ============================================ */
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  position: relative;
+}
+
+.page--hidden {
+  display: none !important;
+}
+
+.page--visible {
+  display: flex !important;
+  animation: successFadeIn 0.6s ease-out forwards;
+}
+
+@keyframes successFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   Question page
+   ============================================ */
+
+.question-content {
+  max-width: 36rem;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.bear-wrapper {
+  width: 16rem;
+  height: 16rem;
+  margin: 0 auto;
+  border-radius: var(--border-radius-circle);
+  background: rgba(255, 255, 255, 0.3);
+  padding: 1rem;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(224, 224, 224, 0.8);
+  animation: float 3s ease-in-out infinite;
+}
+
+[data-theme="dark"] .bear-wrapper {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.bear-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--border-radius-circle);
+}
+
+.question-title {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.question-name {
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+.button-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+/* Buttons */
+.btn {
+  min-width: 160px;
+  height: 55px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius-pill);
+  cursor: pointer;
+  transition: transform var(--transition-btn), box-shadow var(--transition-btn), background var(--transition-btn);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+}
+
+.btn-nah {
+  background: linear-gradient(90deg, #FF8BAA, #FF6B8B);
+  transition: transform var(--transition-btn), box-shadow var(--transition-btn), background var(--transition-btn);
+}
+
+.btn-nah:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 24px rgba(255, 107, 157, 0.35);
+}
+
+.btn-yes {
+  background: linear-gradient(90deg, #6EE7B7, #4ECDC4);
+  transform-origin: center;
+}
+
+.btn-yes:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 24px rgba(78, 205, 196, 0.35);
+}
+
+.btn-yes:focus-visible {
+  outline-color: var(--teal);
+}
+
+/* Yes button growth stages (controlled by JS) */
+.btn-yes[data-scale="1.2"] { transform: scale(1.2); }
+.btn-yes[data-scale="1.5"] { transform: scale(1.5); }
+.btn-yes[data-scale="2"] { transform: scale(2); }
+.btn-yes[data-scale="3"] { transform: scale(3); }
+
+.btn-yes[data-scale]:hover {
+  transform: scale(calc(var(--scale, 1) * 1.05));
+}
+
+/* Theme toggle */
+.theme-toggle {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--border-radius-circle);
+  border: 1px solid rgba(200, 200, 200, 0.8);
+  background: #fff;
+  box-shadow: 0 2px 12px var(--shadow-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+[data-theme="dark"] .theme-toggle {
+  background: #333;
+  border-color: #444;
+}
+
+.theme-icon.sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon.moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon.sun {
+  display: inline;
+}
+
+/* ============================================
+   Success page
+   ============================================ */
+
+#success-page {
+  background: linear-gradient(to bottom right, var(--success-bg-start), var(--success-bg-end));
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.hearts-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hearts-container .heart-float {
+  position: absolute;
+  font-size: 1.25rem;
+  color: var(--success-primary);
+  opacity: 0.2;
+  animation: heartFloat 6s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(10deg); }
+}
+
+.success-content {
+  position: relative;
+  z-index: 10;
+  max-width: 36rem;
+  width: 100%;
+  text-align: center;
+  padding: 1.5rem;
+}
+
+.success-heart-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+.success-heart {
+  font-size: 12rem;
+  color: var(--success-primary);
+  filter: drop-shadow(0 8px 24px rgba(214, 52, 71, 0.3));
+  display: inline-block;
+  animation: heartPop 0.6s ease-out 0.3s backwards;
+}
+
+@keyframes heartPop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.success-title {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  color: var(--success-primary);
+  margin: 0 0 1rem;
+  animation: textFadeIn 0.6s ease-out 0.5s backwards;
+}
+
+.title-hearts {
+  display: inline-block;
+}
+
+.success-message {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--success-text);
+  line-height: 1.6;
+  margin: 0 0 2rem;
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
+  animation: textFadeIn 0.6s ease-out 0.7s backwards;
+}
+
+@keyframes textFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.success-icons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: textFadeIn 0.6s ease-out 0.9s backwards;
+}
+
+.success-icons .material-symbols-rounded {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--success-primary);
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: var(--border-radius-circle);
+  border: 1px solid rgba(253, 212, 223, 0.8);
+}
+
+.material-symbols-rounded {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* ============================================
+   Responsive: mobile 375px, desktop 1440px
+   ============================================ */
+
+@media (max-width: 480px) {
+  .button-group {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .bear-wrapper {
+    width: 14rem;
+    height: 14rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .question-content {
+    gap: 2.5rem;
+  }
+
+  .question-title {
+    font-size: 2.5rem;
+  }
+
+  .bear-wrapper {
+    width: 18rem;
+    height: 18rem;
+  }
+}

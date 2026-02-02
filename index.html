@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine?</title>
+  <meta name="description" content="A special Valentine's Day surprise"/>
+  <!-- Open Graph for social sharing -->
+  <meta property="og:title" content="Will You Be My Valentine?"/>
+  <meta property="og:description" content="A special Valentine's Day surprise"/>
+  <meta property="og:type" content="website"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- Question page: initial view -->
+  <main id="question-page" class="page" role="main" aria-label="Valentine question">
+    <div class="question-content">
+      <div class="bear-wrapper" aria-hidden="true">
+        <img
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpPU3fDpMFl4-r6cPDWAa4fJTfetQPuyqZrfDHwFUP3ws2FJaP_EYSYF2Qoc7cscWy-ykZF3-ilx5KVjlXCSo4lwCnACnB4a-B_5bVm6MxXC9jQM7Jm0Dhp08qZUCnCCmhj0eoN_2fm0_pOwO57jTWBZjIB6AudQNnC4Nn8k-l7u4y1VNh71adBab-3iWX-WkCQQaf7XSD8nHa3ocWNQHFIll7DzB_CEsNwC34QTXdcyoyvbp9pxz2dXKvcIc84TwUQ_If1TQJ1YU"
+          alt="Cute minimalist white bear with rosy cheeks"
+          class="bear-image"
+        />
+      </div>
+      <h1 class="question-title">
+        Will you be my Valentine, <span id="valentine-name" class="question-name">Beautiful</span>?
+      </h1>
+      <div class="button-group">
+        <button type="button" class="btn btn-nah" id="no-btn" aria-label="Say no">
+          Nah...
+        </button>
+        <button type="button" class="btn btn-yes" id="yes-btn" aria-label="Say yes">
+          Yes!
+        </button>
+      </div>
+    </div>
+    <button type="button" class="theme-toggle" aria-label="Toggle dark mode" id="theme-toggle">
+      <span class="theme-icon moon" aria-hidden="true">🌙</span>
+      <span class="theme-icon sun" aria-hidden="true">☀️</span>
+    </button>
+  </main>
+
+  <!-- Success page: hidden until "Yes" is clicked -->
+  <section id="success-page" class="page page--hidden" role="region" aria-label="Success celebration" aria-hidden="true">
+    <div id="hearts-container" class="hearts-container" aria-hidden="true"></div>
+    <div class="success-content">
+      <div class="success-heart-wrapper">
+        <span class="material-symbols-rounded success-heart" aria-hidden="true">favorite</span>
+      </div>
+      <h2 class="success-title">You're My Forever Valentine! <span class="title-hearts">💕</span></h2>
+      <p class="success-message">
+        You've made me the happiest person in the world. I can't wait for our beautiful journey together.
+      </p>
+      <div class="success-icons">
+        <span class="material-symbols-rounded" aria-hidden="true">celebration</span>
+        <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+        <span class="material-symbols-rounded" aria-hidden="true">volunteer_activism</span>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
